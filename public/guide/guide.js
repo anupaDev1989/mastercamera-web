@@ -2,10 +2,11 @@
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Fade sections in as they scroll into view
+  root.classList.add('js');
+
+  // Cards pop up as they scroll into view
   if ('IntersectionObserver' in window && !reduceMotion) {
-    root.classList.add('js');
-    var revealEls = document.querySelectorAll('.split, figure.shot:not(.split figure):not(.shot-row figure), .shot-row, .mini-cards, .table-wrap');
+    root.classList.add('anim');
     var revealObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
@@ -13,11 +14,55 @@
           revealObs.unobserve(e.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    revealEls.forEach(function (el) {
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    document.querySelectorAll('main .gcard, main figure.shot, main .table-wrap').forEach(function (el) {
       el.classList.add('reveal');
       revealObs.observe(el);
     });
+  }
+
+  // Opening scenes: the same four the app shows on first launch
+  var scenes = window.GuideScenes;
+  var INTRO = [
+    ['intro-stacks', 'One job, one stack.', "Every photo goes straight into its job's stack, never your personal camera roll.", 'Photos fly from a camera into three job folders'],
+    ['intro-proof', 'Proof on every shot.', 'Date, place, level and your own job details are stamped on as you shoot.', 'A photo of a damp wall is stamped with the date, address and job number'],
+    ['intro-search', 'Find any photo in seconds.', 'Search the words inside photos, tags, places or the map.', 'Typing invoice finds the one matching photo'],
+    ['intro-replicate', 'Re-shoot it exactly.', 'Line up a new photo with an old one, then show the before and after side by side.', 'A new photo is lined up with an old one, then both are shown side by side']
+  ];
+  var intro = document.getElementById('intro');
+  if (scenes && intro) {
+    var stage = intro.querySelector('.scene');
+    var dots = document.getElementById('intro-dots');
+    var next = document.getElementById('intro-next');
+    var at = 0;
+    var go = function (i) {
+      at = i;
+      stage.setAttribute('data-scene', INTRO[i][0]);
+      stage.setAttribute('aria-label', INTRO[i][3]);
+      scenes.show(stage, INTRO[i][0]);
+      document.getElementById('intro-title').textContent = INTRO[i][1];
+      document.getElementById('intro-text').textContent = INTRO[i][2];
+      next.textContent = i === INTRO.length - 1 ? 'Start again' : 'Next';
+      Array.prototype.forEach.call(dots.children, function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    };
+    INTRO.forEach(function (s, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', (i + 1) + ' of ' + INTRO.length + ': ' + s[1]);
+      d.setAttribute('aria-current', i ? 'false' : 'true');
+      d.addEventListener('click', function () { go(i); });
+      dots.appendChild(d);
+    });
+    next.addEventListener('click', function () { go((at + 1) % INTRO.length); });
+  }
+
+  // Let people stop the moving pictures
+  var toggle = document.getElementById('motion-toggle');
+  if (scenes && toggle) {
+    var label = function () { toggle.textContent = scenes.isPaused() ? 'Play animations' : 'Pause animations'; };
+    toggle.hidden = false;
+    label();
+    toggle.addEventListener('click', function () { scenes.setPaused(!scenes.isPaused()); label(); });
   }
 
   // Highlight the section you're reading in the contents bar

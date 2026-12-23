@@ -13,7 +13,7 @@
        document camera, tag photos, photo watermark, document scanner
        ========================================================== -->
   <title>Master Camera — User Guide | Capture, Organize &amp; Find Photos Fast</title>
-  <meta name="description" content="The complete Master Camera user guide. Learn Rapid &amp; Context capture, video, stacks, tags, markup, dictation, custom fields, compare &amp; replicate, watermarking, and powerful search — screen by screen." />
+  <meta name="description" content="The complete Master Camera user guide. Learn quick capture, notes on the spot, video, stacks, tags, markup, dictation, custom fields, compare &amp; replicate, watermarking, and powerful search — screen by screen." />
   <meta name="keywords" content="camera app, photo organizer app, job site camera, document photos, tag photos app, photo watermark app, document scanner app, photo markup app, QR code camera, contractor camera app, field photo app, project photo organizer" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mastercamera.app/guide/" />
@@ -34,7 +34,7 @@
     "name": "How to use Master Camera",
     "description": "A complete user guide to capturing, organizing, and finding your photos and videos with Master Camera for iPhone and iPad.",
     "step": [
-      { "@type": "HowToStep", "name": "Capture", "text": "Open Master Camera and tap the shutter in Rapid Mode to save photos and videos straight to your library, or use Context Mode to file them as you shoot." },
+      { "@type": "HowToStep", "name": "Capture", "text": "Open Master Camera, pick a stack and tap the shutter. Every photo saves instantly, then a small bar lets you add a note, markup or tags on the spot." },
       { "@type": "HowToStep", "name": "Organize", "text": "Sort captures into stacks, add tags, notes, and custom fields." },
       { "@type": "HowToStep", "name": "Enrich", "text": "Mark up photos with drawing tools and dictate notes instead of typing." },
       { "@type": "HowToStep", "name": "Find", "text": "Search and filter across notes, tags, stacks, and custom fields to retrieve any shot in seconds." }
@@ -42,11 +42,39 @@
   }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&amp;display=swap" />
   <link rel="stylesheet" href="/guide/guide.css" />
+  <script src="/guide/scenes.js" defer></script>
   <script src="/guide/guide.js" defer></script>
 </head>
 
 <body>
+
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 5h-5L7.500 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-3.500z"/><circle cx="12" cy="13.500" r="3.300"/></symbol>
+    <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="2.500"/><circle cx="8.700" cy="8.700" r="1.500"/><path d="m20.500 15-4-4L6 20.500"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m20 20-4.500-4.500"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 5.500h16v11h-8l-4.500 4v-4H4z"/><path d="M8 9.500h8M8 12.700h5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.500" y="6" width="13" height="12" rx="2"/><path d="m15.500 11 6-3.500v9l-6-3.500z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="9.500" cy="17" r="2.300"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8.500V4h4.500M15.500 4H20v4.500M20 15.500V20h-4.500M8.500 20H4v-4.500M8 10h8M8 14h5"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M9.500 13c0-3-1.500-4-1.500-6a4 4 0 0 1 8 0c0 2-1.500 3-1.500 6M5 13h14v4H5zM5 20.500h14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.500 6.500a2 2 0 0 1 2-2h4.600l2.400 2.800h8a2 2 0 0 1 2 2v8.200a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.800L16 9.500"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M7 9.500h.01M11 9.500h6M7 14.500h.01M11 14.500h6"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M12 14.500V3.500M7.500 8 12 3.500 16.500 8M5 12v8.500h14V12"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21.500C7 15.500 5 12.500 5 10a7 7 0 0 1 14 0c0 2.500-2 5.500-7 11.500z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.500"/><path d="M12 4.500v15"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M5.500 18.500l2.100-2.100M16.400 7.600l2.100-2.100"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.500" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
 
   <!-- ======================= TOP BAR ======================= -->
   <div class="topbar">
@@ -55,23 +83,34 @@
         <span class="chev" aria-hidden="true">&lsaquo;</span>
         Master Camera
       </a>
-      <span class="label">Guide</span>
+      <button class="motion-toggle" id="motion-toggle" type="button" hidden>Pause animations</button>
     </div>
   </div>
 
-  <!-- ======================= HERO ======================= -->
+  <!-- ======================= HERO: the app's opening scenes ======================= -->
   <header class="hero">
-    <div class="wrap">
-      <span class="eyebrow">User Guide</span>
-      <h1>Master Camera,<br />screen by screen</h1>
-      <p class="lede">
-        Capture, organize, and find your photos in seconds. This guide walks through the app
-        screen by screen, with the exact steps for each task — and everything works fully offline.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#basics">Start the walkthrough</a>
-        <a class="btn btn-ghost" href="#premium">Master Camera Premium</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Master Camera, screen by screen</h1>
+        <p class="lede">See each feature working, then follow the steps. Everything here works fully offline.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#basics">Start the walkthrough</a>
+          <a class="btn btn-ghost" href="#premium">Master Camera Premium</a>
+        </div>
       </div>
+      <section class="intro" id="intro" aria-roledescription="carousel" aria-label="What Master Camera does">
+        <div class="scene" data-scene="intro-stacks" role="img" aria-label="Photos fly from a camera into three job folders"></div>
+        <div class="intro-body">
+          <div class="intro-words" aria-live="polite">
+            <h2 id="intro-title">One job, one stack.</h2>
+            <p id="intro-text">Every photo goes straight into its job's stack, never your personal camera roll.</p>
+          </div>
+          <div class="intro-nav">
+            <div class="dots" id="intro-dots"></div>
+            <button class="btn btn-primary" id="intro-next" type="button">Next</button>
+          </div>
+        </div>
+      </section>
     </div>
   </header>
 
@@ -94,346 +133,378 @@
 
   <main>
 
-    <!-- ======================= BASICS ======================= -->
-    <section class="doc" id="basics">
+    <section class="doc doc--coral" id="basics">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Start here</span>
+          <span class="sticker">Start here</span>
           <h2>The three tabs</h2>
+          <p class="lead">The app has three tabs along the bottom. Settings opens with the gear icon from the Camera or Gallery screen.</p>
         </div>
-        <div class="split split--intro">
-          <div class="split-body">
-            <p class="lead">The app has three tabs along the bottom. Settings opens with the gear icon from the Camera or Gallery screen.</p>
 
-            <div class="mini-cards mini-cards--stack">
-              <div class="mini-card">
-                <div class="ic" aria-hidden="true">📷</div>
-                <div>
-                  <h4>Camera</h4>
-                  <p>Take photos and video. Save instantly, or file them as you shoot.</p>
-                </div>
-              </div>
-              <div class="mini-card">
-                <div class="ic" aria-hidden="true">🖼️</div>
-                <div>
-                  <h4>Gallery</h4>
-                  <p>Browse everything. Two views: <strong>All</strong> (every photo) and <strong>Stacks</strong> (your projects).</p>
-                </div>
-              </div>
-              <div class="mini-card">
-                <div class="ic" aria-hidden="true">🔍</div>
-                <div>
-                  <h4>Search</h4>
-                  <p>Find any photo by note, tag, stack, or custom field — with filters.</p>
-                </div>
-              </div>
-            </div>
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="tabbar" role="img" aria-label="The highlight moves along the tab bar from Camera to Gallery to Search"></div>
+          <div class="gcard-body">
+            <ul class="tab-list">
+              <li><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera" /></svg></span><div><h3>Camera</h3><p>Take photos and video, and add notes as you shoot.</p></div></li>
+              <li><span class="badge badge--steel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gallery" /></svg></span><div><h3>Gallery</h3><p>Browse everything in two views: <strong>All</strong> (every photo) and <strong>Stacks</strong> (your projects).</p></div></li>
+              <li><span class="badge badge--green"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg></span><div><h3>Search</h3><p>Find any photo by note, tag, stack or custom field, with filters.</p></div></li>
+            </ul>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/gallery-stacks.jpg" width="704" height="1527" alt="The Gallery tab showing project stacks, with the tab bar at the bottom" loading="lazy" />
-            <figcaption>Fig&nbsp;1 — The app at a glance</figcaption>
-          </figure>
-        </div>
+        </article>
 
-        <div class="callout callout--note"><strong>The loop:</strong> capture → sort into a stack → enrich with notes and markup → search to find it later. Everything works fully offline.</div>
-
-        <figure class="shot detail">
-          <img class="shot-img" src="/guide/images/tab-bar.png" width="1320" height="340" alt="The bottom tab bar with Camera, Gallery, and Search tabs" loading="lazy" />
-          <figcaption>Fig&nbsp;2 — The three tabs</figcaption>
+        <figure class="shot crop shot--bar">
+          <img class="shot-img" src="/guide/images/tab-bar.png" width="1320" height="340" alt="The bottom tab bar with Camera, Gallery and Search tabs" loading="lazy" />
+          <figcaption>The tab bar in the app</figcaption>
         </figure>
+
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="loop" role="img" aria-label="A photo hops from Capture to Sort to Enrich to Find"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-select" /></svg></span>How a photo moves through the app</h3>
+            <p>Capture it, sort it into a stack, enrich it with notes and markup, then search to find it later. You only need the first step on site. The rest can wait.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ======================= CAPTURE ======================= -->
-    <section class="doc" id="capture">
+    <section class="doc doc--coral" id="capture">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Camera tab</span>
+          <span class="sticker">Camera tab</span>
           <h2>Taking photos &amp; video</h2>
         </div>
 
         <div class="split">
-          <div class="split-body">
-            <h3>Take a quick photo (Rapid Mode)</h3>
+        <article class="gcard">
+          <div class="scene" data-scene="quick" role="img" aria-label="The shutter is tapped four times and four photos pile up"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera" /></svg></span>Take a photo</h3>
             <ol class="steps-list">
               <li>Open the <strong>Camera</strong> tab.</li>
-              <li>Make sure the mode is set to <strong>Rapid</strong>.</li>
-              <li>Tap the shutter. The photo saves straight to your library — no prompts. Keep tapping to shoot as fast as you like.</li>
+              <li>Pick a <strong>stack</strong> at the top of the screen. New photos go straight into it.</li>
+              <li>Tap the shutter. The photo saves instantly, so keep tapping as fast as you like.</li>
             </ol>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/camera-rapid-mode.png" width="414" height="900" alt="The camera screen with the shutter and the Rapid/Context toggle visible" loading="lazy" />
-            <figcaption>Fig&nbsp;3 — Rapid Mode capture</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/camera-rapid-mode.png" width="414" height="900" alt="The camera screen with the stack picker at the top and the shutter below" loading="lazy" />
+          <figcaption>The camera screen</figcaption>
+        </figure>
         </div>
+
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="context" role="img" aria-label="A bar pops up after a photo. A spoken note, a tag and a red circle are added to it"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note" /></svg></span>Add context after the shot</h3>
+            <ol class="steps-list">
+              <li>Take a photo. A small bar pops up above the shutter.</li>
+              <li>Use its buttons to <strong>type</strong> or <strong>dictate</strong> a note, <strong>mark up</strong> the photo or add <strong>tags</strong>.</li>
+              <li>Swipe the bar down, tap anywhere else, or just take the next shot. Your note is kept.</li>
+            </ol>
+          </div>
+        </article>
 
         <div class="split split--flip">
-          <div class="split-body">
-            <h3>File a photo as you shoot (Context Mode)</h3>
+        <article class="gcard">
+          <div class="scene" data-scene="video" role="img" aria-label="The video button is tapped, the shutter turns red, and a clip records and saves"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video" /></svg></span>Record video</h3>
             <ol class="steps-list">
-              <li>Switch the mode to <strong>Context</strong>.</li>
-              <li>Tap the shutter — a context card appears the moment the photo is taken.</li>
-              <li>Assign a <strong>stack</strong>, add <strong>tags</strong> and a <strong>note</strong>, then save. The photo is filed with everything already attached.</li>
+              <li>Tap the <strong>video</strong> icon next to the shutter to switch to video.</li>
+              <li>Tap the shutter to start recording. Tap again to stop.</li>
+              <li>Tap the <strong>camera</strong> icon to go back to photos.</li>
             </ol>
-            <div class="callout callout--note"><strong>What you'll see:</strong> Your capture-mode choice is remembered between sessions, so the camera opens in whichever mode you used last.</div>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/context-card.png" width="414" height="900" alt="The Add Context card with stack picker, note field, and tags" loading="lazy" />
-            <figcaption>Fig&nbsp;4 — Filing a shot in Context Mode</figcaption>
-          </figure>
-        </div>
-
-        <figure class="shot detail">
-          <img class="shot-img" src="/guide/images/mode-toggle.png" width="1174" height="174" alt="The Rapid and Context mode toggle pills, shown side by side" loading="lazy" />
-          <figcaption>Fig&nbsp;5 — Switching capture mode</figcaption>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/video-toggle.png" width="414" height="900" alt="The camera screen with an arrow pointing to the video icon next to the shutter" loading="lazy" />
+          <figcaption>The video icon</figcaption>
         </figure>
+        </div>
 
-        <div class="split">
-          <div class="split-body">
-            <h3>Record video</h3>
-            <ol class="steps-list">
-              <li>Tap the <strong>video</strong> icon next to the shutter to switch to video mode.</li>
-              <li>Tap the shutter to start recording; tap again to stop.</li>
-              <li>Tap the <strong>camera</strong> icon to switch back to photos.</li>
-            </ol>
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="tray" role="img" aria-label="The sliders button opens a tray, and a grid and level appear on the camera view"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders" /></svg></span>Open the quick controls</h3>
+            <p>Tap the <strong>sliders</strong> button at the top right to open the tray.</p>
+            <dl class="defs">
+              <div><dt>Grid</dt><dd>Rule-of-thirds lines for framing.</dd></div>
+              <div><dt>Guides</dt><dd>A level and compass, so shots are square and you know which way you faced.</dd></div>
+              <div><dt>QR</dt><dd>Read a QR code straight from the camera.</dd></div>
+              <div><dt>Scan</dt><dd>Finds the edges of a document live.</dd></div>
+              <div><dt>Macro</dt><dd>Sharp close-ups of small details.</dd></div>
+            </dl>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/video-toggle.png" width="414" height="900" alt="The camera screen with an arrow pointing to the video icon next to the shutter" loading="lazy" />
-            <figcaption>Fig&nbsp;6 — Switching to video</figcaption>
-          </figure>
-        </div>
+        </article>
 
-        <h3>Camera overlays &amp; tools</h3>
-        <p class="lead">Tap the <strong>sliders</strong> button near the shutter to open the quick-control tray:</p>
-        <div class="table-wrap">
-          <table class="gtable">
-            <tbody>
-              <tr><td>Grid</td><td>Rule-of-thirds guide lines for composition.</td></tr>
-              <tr><td>Level &amp; Compass</td><td>On-screen level and heading, so shots are square and you can record which way you were facing.</td></tr>
-              <tr><td>QR</td><td>Scan a QR code straight from the camera overlay.</td></tr>
-              <tr><td>Document Scan</td><td>Detects document edges live. Turn on <strong>Auto Capture</strong> in Settings to fire the shutter automatically once a document is steadily framed.</td></tr>
-            </tbody>
-          </table>
-        </div>
         <figure class="shot crop">
-          <img class="shot-img" src="/guide/images/quick-control-tray.png" width="1320" height="875" alt="The quick-control tray open, showing Grid, Guides, QR, Scan, and Macro toggles" loading="lazy" />
-          <figcaption>Fig&nbsp;7 — Camera overlays &amp; tools</figcaption>
+          <img class="shot-img" src="/guide/images/quick-control-tray.png" width="1320" height="875" alt="The quick-control tray open, showing Grid, Guides, QR, Scan and Macro toggles" loading="lazy" />
+          <figcaption>The tray in the app</figcaption>
         </figure>
+
+        <div class="pair">
+        <article class="gcard">
+          <div class="scene" data-scene="scan" role="img" aria-label="Corner markers lock on to an invoice and the camera takes it automatically"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scan" /></svg></span>Scan a document</h3>
+            <p>Turn on <strong>Scan</strong> and hold the phone over the page. With <strong>Auto Capture</strong> on in Settings, the photo is taken for you once the page is steady.</p>
+          </div>
+        </article>
+        <article class="gcard">
+          <div class="scene" data-scene="watermark" role="img" aria-label="A logo switch turns on for a stack and every photo in it gets the logo"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-stamp" /></svg></span>Stamp your logo and details</h3>
+            <p>Bake your logo, location and capture details onto new photos. Each stack has its own, so set it once in <strong>Stack Settings</strong> and every new photo gets it.</p>
+          </div>
+        </article>
+        </div>
 
         <div class="callout callout--perm"><strong>Permissions:</strong> The camera needs Camera access on first launch. Video also needs Microphone access.</div>
-        <div class="callout callout--note"><strong>Stamps &amp; watermarks:</strong> Location metadata, a metadata overlay, and a photo watermark can be baked onto new captures. These are configured <em>per stack</em> — see <a href="#settings">Settings</a>.</div>
       </div>
     </section>
 
-    <!-- ======================= ORGANIZE ======================= -->
-    <section class="doc" id="organize">
+    <section class="doc doc--steel" id="organize">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Gallery tab</span>
+          <span class="sticker">Gallery tab</span>
           <h2>Sorting into stacks</h2>
+          <p class="lead">A <strong>stack</strong> works like a folder: one for each job, site or topic. Every photo lives in exactly one stack. New photos land in <strong>General</strong> unless you pick another.</p>
         </div>
-        <p class="lead">A <strong>stack</strong> is a project — a job, a site, a topic. Every photo lives in exactly one stack (new captures land in <strong>General</strong> until you move them).</p>
 
         <div class="split">
-          <div class="split-body">
-            <h3>Browse your library</h3>
+        <article class="gcard">
+          <div class="scene" data-scene="tabs" role="img" aria-label="The switch moves from All to Stacks and loose photos become three folders"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gallery" /></svg></span>Browse your library</h3>
             <ol class="steps-list">
               <li>Open the <strong>Gallery</strong> tab.</li>
               <li>Swipe between <strong>All</strong> (every photo, grouped by date) and <strong>Stacks</strong> (your projects).</li>
               <li>Tap any photo to open it full screen. Badges show which photos have <strong>markup</strong> or <strong>edits</strong>.</li>
             </ol>
-
-            <h3>Create a stack</h3>
-            <ol class="steps-list">
-              <li>On the <strong>Stacks</strong> view, tap <strong>New Stack</strong> (the <strong>+</strong> button).</li>
-              <li>Give it a name. Open its settings any time to add tags, custom fields, a watermark, and metadata options.</li>
-            </ol>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/stacks-view.jpg" width="701" height="1216" alt="The Gallery Stacks view showing project stacks as cards" loading="lazy" />
-            <figcaption>Fig&nbsp;8 — Browsing Stacks</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/stacks-view.jpg" width="701" height="1216" alt="The Gallery Stacks view showing project stacks as cards" loading="lazy" />
+          <figcaption>Your stacks</figcaption>
+        </figure>
         </div>
 
-        <div class="split split--flip">
-          <div class="split-body">
-            <h3>Move several photos at once</h3>
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="newstack" role="img" aria-label="The plus button is tapped and a new stack called Oak St Roof appears"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus" /></svg></span>Create a stack</h3>
             <ol class="steps-list">
-              <li>Tap <strong>Select</strong>, then tap the photos you want (or drag to sweep-select a range).</li>
-              <li>Use the action bar to <strong>assign a stack</strong>, <strong>add tags</strong>, compare, export, or delete.</li>
+              <li>On the <strong>Stacks</strong> view, tap the <strong>+</strong> button.</li>
+              <li>Give it a name. Open its settings any time to add tags, custom fields, a watermark and metadata.</li>
             </ol>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/multi-select.jpg" width="720" height="1564" alt="Selection mode with three photos checked and the action bar at the bottom" loading="lazy" />
-            <figcaption>Fig&nbsp;9 — Batch actions on selected photos</figcaption>
-          </figure>
+        </article>
+
+        <div class="split split--flip">
+        <article class="gcard">
+          <div class="scene" data-scene="multi" role="img" aria-label="A finger sweeps across three photos and they fly into a folder"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-select" /></svg></span>Move several photos at once</h3>
+            <ol class="steps-list">
+              <li>Tap <strong>Select</strong>, then tap the photos you want, or drag across them to pick a range.</li>
+              <li>Use the action bar to <strong>assign a stack</strong>, <strong>add tags</strong>, compare, export or delete.</li>
+            </ol>
+          </div>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/multi-select.jpg" width="720" height="1564" alt="Selection mode with three photos checked and the action bar at the bottom" loading="lazy" />
+          <figcaption>Three photos selected</figcaption>
+        </figure>
         </div>
       </div>
     </section>
 
-    <!-- ======================= ENRICH ======================= -->
-    <section class="doc" id="enrich">
+    <section class="doc doc--green" id="enrich">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Detail view</span>
+          <span class="sticker">Photo view</span>
           <h2>Notes, markup &amp; tags</h2>
+          <p class="lead">Open a photo full screen to add to it. Everything you add here is searchable.</p>
         </div>
-        <p class="lead">Open a photo full screen to enrich it. Everything you add here is searchable.</p>
 
         <div class="split">
-          <div class="split-body">
-            <h3>Mark up a photo</h3>
+        <article class="gcard">
+          <div class="scene" data-scene="markup" role="img" aria-label="A red circle and arrow are drawn on a damp wall, then a Failed sticker lands"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pencil" /></svg></span>Mark up a photo</h3>
             <ol class="steps-list">
-              <li>Open the photo and tap <strong>Markup</strong> (it reads <strong>Markup Again</strong> if the photo already has edits).</li>
-              <li>Use the tools: <strong>draw</strong> (pencil), <strong>crop</strong>, <strong>stickers</strong>, <strong>text</strong>, <strong>mosaic</strong> (blur), and <strong>adjust</strong> (brightness, contrast, saturation).</li>
-              <li>Save. The annotated version is kept alongside the original.</li>
+              <li>Open the photo and tap <strong>Markup</strong>. It reads <strong>Markup Again</strong> if the photo already has edits.</li>
+              <li>Pick a tool: <strong>draw</strong>, <strong>crop</strong>, <strong>stickers</strong>, <strong>text</strong>, <strong>mosaic</strong> (blur) or <strong>adjust</strong> (brightness, contrast, saturation).</li>
+              <li>Save. The marked-up version is kept alongside the original.</li>
             </ol>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/markup.jpg" width="720" height="1564" alt="The markup editor with a hand-drawn circle and an Approved sticker on a photo" loading="lazy" />
-            <figcaption>Fig&nbsp;10 — The markup tools</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/markup.jpg" width="720" height="1564" alt="The markup editor with a hand-drawn circle and an Approved sticker on a photo" loading="lazy" />
+          <figcaption>The markup tools</figcaption>
+        </figure>
         </div>
 
         <div class="split split--flip">
-          <div class="split-body">
-            <h3>Add notes — type or dictate</h3>
+        <article class="gcard">
+          <div class="scene" data-scene="dictate" role="img" aria-label="Someone speaks and the words appear as a note, then two tags are added"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic" /></svg></span>Add notes and tags</h3>
             <ol class="steps-list">
               <li>Open the photo's notes field and type, or tap the <strong>microphone</strong> to dictate.</li>
-              <li>Dictation transcribes your speech to text as you talk. Tap the mic again to stop.</li>
+              <li>Your words appear as you talk. Tap the mic again to stop.</li>
+              <li>Add <strong>tags</strong> to group photos across every stack. Manage the full list in <a href="#settings">Settings → Tags</a>.</li>
             </ol>
-            <div class="callout callout--perm"><strong>Permissions:</strong> Dictation needs <strong>Microphone</strong> and <strong>Speech Recognition</strong> access the first time you use it. If either is off, the app shows a prompt to open Settings.</div>
-
-            <h3>Tags</h3>
-            <p>Add tags to any photo to label and filter across every stack. Manage your full tag list in <a href="#settings">Settings → Tags</a>.</p>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/photo-details.jpg" width="704" height="1531" alt="A photo's Details screen showing its stack, note, tags, and location on a map" loading="lazy" />
-            <figcaption>Fig&nbsp;11 — Notes, tags &amp; location on a photo</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/photo-details.jpg" width="704" height="1531" alt="A photo's Details screen showing its stack, note, tags and location on a map" loading="lazy" />
+          <figcaption>Note, tags and location</figcaption>
+        </figure>
         </div>
+
+        <div class="callout callout--perm"><strong>Permissions:</strong> Dictation needs <strong>Microphone</strong> and <strong>Speech Recognition</strong> access the first time you use it. If either is off, the app shows a prompt to open Settings.</div>
       </div>
     </section>
 
-    <!-- ======================= FIELDS ======================= -->
-    <section class="doc" id="fields">
+    <section class="doc doc--ochre" id="fields">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Structured data</span>
+          <span class="sticker">Stack Settings</span>
           <h2>Custom fields</h2>
+          <p class="lead">Custom fields capture the same details on every photo in a stack, such as <em>Room #</em>, <em>Job Code</em> or <em>Status</em>. All values are searchable.</p>
         </div>
-        <p class="lead">Custom fields capture structured info per stack — think <em>Room #</em>, <em>Job Code</em>, or <em>Status</em>. All values are searchable.</p>
 
-        <h3>Set up a field</h3>
-        <ol class="steps-list">
-          <li>Open a stack's settings and add a custom field.</li>
-          <li>Choose a type: <strong>Text</strong> or <strong>Multiple Choice</strong> (a pick-list of options you define).</li>
-          <li>Optionally mark it <strong>Required</strong> so it must be filled when filing a photo.</li>
-        </ol>
-        <div class="callout callout--pro"><strong>Field limits:</strong> Free stacks get <strong>1 custom field</strong> each. <a href="#premium">Master Camera Premium</a> raises this to <strong>6 fields per stack</strong>.</div>
-        <div class="shot-row shot-row--phones">
-          <figure class="shot full">
-            <img class="shot-img" src="/guide/images/custom-field-setup.jpg" width="720" height="1564" alt="Stack Settings with a required multiple-choice Status field and the Add Custom Field button" loading="lazy" />
-            <figcaption>Fig&nbsp;12 — Setting up a field</figcaption>
-          </figure>
-          <figure class="shot full">
-            <img class="shot-img" src="/guide/images/custom-field-in-action.jpg" width="720" height="1564" alt="The Add Context card with the Status field's pick-list open: Completed, On Hold, Pending, Waiting" loading="lazy" />
-            <figcaption>Fig&nbsp;13 — Filling it in as you shoot</figcaption>
-          </figure>
+        <div class="split">
+        <article class="gcard">
+          <div class="scene" data-scene="fields" role="img" aria-label="Job number and room are filled in. Saving is blocked until the required Status field is filled"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list" /></svg></span>Set up a field</h3>
+            <ol class="steps-list">
+              <li>Open a stack's settings and tap <strong>Add Custom Field</strong>.</li>
+              <li>Choose a type: <strong>Text</strong> or <strong>Multiple Choice</strong> (a pick-list you define).</li>
+              <li>Mark it <strong>Required</strong> if it must never be left empty. The app will ask for it before you take the next shot.</li>
+            </ol>
+          </div>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/custom-field-setup.jpg" width="720" height="1564" alt="Stack Settings with a required multiple-choice Status field and the Add Custom Field button" loading="lazy" />
+          <figcaption>A required Status field</figcaption>
+        </figure>
         </div>
+
+        <div class="callout callout--pro"><strong>Field limits:</strong> Free stacks get <strong>1 custom field</strong> each. <a href="#premium">Master Camera Premium</a> raises this to <strong>6 fields per stack</strong>.</div>
       </div>
     </section>
 
-    <!-- ======================= FIND ======================= -->
-    <section class="doc" id="find">
+    <section class="doc doc--coral" id="find">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Search tab</span>
+          <span class="sticker">Search tab</span>
           <h2>Finding photos</h2>
         </div>
+
         <div class="split">
-          <div class="split-body">
+        <article class="gcard">
+          <div class="scene" data-scene="search" role="img" aria-label="Typing leak finds two photos, and a tag filter narrows it to one"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search" /></svg></span>Search and filter</h3>
             <ol class="steps-list">
-              <li>Open the <strong>Search</strong> tab and type any word — it matches across <strong>notes, tags, stack names, and custom field values</strong>.</li>
-              <li>Narrow the results with filter chips: <strong>stack, tag, date range, media type, location, and note/markup presence</strong>.</li>
+              <li>Open the <strong>Search</strong> tab and type any word. It checks <strong>notes, tags, stack names, custom fields</strong> and even the <strong>text inside your photos</strong>.</li>
+              <li>Narrow it down with filters: <strong>type, stack, tags, date and location</strong>.</li>
               <li>Tap a result to open it full screen.</li>
             </ol>
-            <div class="callout callout--note"><strong>What you'll see:</strong> Results update as you type and return near-instantly, even on large libraries.</div>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/search.jpg" width="712" height="1428" alt="The Search tab with a query typed, filter chips below, and matching results highlighted" loading="lazy" />
-            <figcaption>Fig&nbsp;14 — Searching and filtering</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/search.jpg" width="712" height="1428" alt="The Search tab with a query typed, filter chips below, and matching results highlighted" loading="lazy" />
+          <figcaption>Results update as you type</figcaption>
+        </figure>
         </div>
       </div>
     </section>
 
-    <!-- ======================= SHARE ======================= -->
-    <section class="doc" id="share">
+    <section class="doc doc--steel" id="share">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Getting photos out</span>
+          <span class="sticker">Getting photos out</span>
           <h2>Sharing &amp; export</h2>
         </div>
 
-        <h3>Export a stack as a Zip</h3>
-        <ol class="steps-list">
-          <li>In the Gallery, <strong>select</strong> the photos (or open a stack), then choose the export action.</li>
-          <li>The app bundles them into a Zip file you can share or archive. Markup and edits are flattened into the exported images.</li>
-        </ol>
-
-        <h3>Map view</h3>
-        <p>Geotagged photos can be plotted on a <strong>map</strong>, grouped by stack, so you can see where a job's shots were taken.</p>
+        <div class="pair">
+        <article class="gcard">
+          <div class="scene" data-scene="zip" role="img" aria-label="Three photos drop into a zip file, which is then shared"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zip" /></svg></span>Export as a Zip</h3>
+            <ol class="steps-list">
+              <li>In the Gallery, <strong>select</strong> the photos (or open a stack), then choose the export action.</li>
+              <li>Share or archive the Zip file. Markup and edits are included in the exported images.</li>
+            </ol>
+          </div>
+        </article>
+        <article class="gcard">
+          <div class="scene" data-scene="map" role="img" aria-label="Pins drop onto a map, coloured by stack"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map" /></svg></span>See photos on the map</h3>
+            <p>Photos with a location appear on a <strong>map</strong>, grouped by stack, so you can see where each job's shots were taken.</p>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
 
-    <!-- ======================= COMPARE ======================= -->
-    <section class="doc" id="compare">
+    <section class="doc doc--green" id="compare">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Before &amp; after</span>
+          <span class="sticker">Before &amp; after</span>
           <h2>Compare &amp; Replicate</h2>
         </div>
 
         <div class="split">
-          <div class="split-body">
-            <h3>Compare two photos</h3>
+        <article class="gcard">
+          <div class="scene" data-scene="compare" role="img" aria-label="Two photos are ticked and joined into one before and after picture"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-compare" /></svg></span>Compare two photos</h3>
             <ol class="steps-list">
-              <li>Open a photo full screen and choose <strong>Compare with…</strong> from its menu (or select two photos in the Gallery and tap <strong>Compare</strong>).</li>
-              <li>Pick the second photo. They're shown together with labeled banners — ideal for before/after.</li>
+              <li>Open a photo full screen and choose <strong>Compare with…</strong> from its menu, or select two photos in the Gallery and tap <strong>Compare</strong>.</li>
+              <li>Pick the second photo. They're joined with labels, ready to save or send.</li>
             </ol>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/compare.jpg" width="720" height="1564" alt="The Compare view with a Before photo above an After photo" loading="lazy" />
-            <figcaption>Fig&nbsp;15 — Comparing two photos</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/compare.jpg" width="720" height="1564" alt="The Compare view with a Before photo above an After photo" loading="lazy" />
+          <figcaption>Before and after</figcaption>
+        </figure>
         </div>
 
         <div class="split split--flip">
-          <div class="split-body">
-            <h3>Replicate a shot <span class="tag-pro">Premium</span></h3>
+        <article class="gcard">
+          <div class="scene" data-scene="replicate" role="img" aria-label="An old photo is lined up over the live view until direction, level and position turn green"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target" /></svg></span>Replicate a shot <span class="tag-pro">Premium</span></h3>
             <ol class="steps-list">
               <li>Open a photo full screen and choose <strong>Replicate</strong> from its menu.</li>
-              <li>The camera opens with on-screen guides for the original's framing, level, and position. Line up until it reads <strong>Aligned</strong>, then capture.</li>
+              <li>Follow the on-screen guides for direction, level and position.</li>
+              <li>When they turn green, take the shot.</li>
             </ol>
-            <div class="callout callout--note"><strong>Why it's useful:</strong> Re-shoot a location weeks later from the exact same angle and spot — perfect for progress and before/after documentation.</div>
+            <p>Handy for showing progress: come back weeks later and shoot the same spot from the same angle.</p>
           </div>
-          <figure class="shot full split-media">
-            <img class="shot-img" src="/guide/images/replicate-mode.jpg" width="720" height="1567" alt="The camera in Replicate mode with compass guides and an On the spot alignment badge" loading="lazy" />
-            <figcaption>Fig&nbsp;16 — Lining up a Replicate shot</figcaption>
-          </figure>
+        </article>
+        <figure class="shot full split-media">
+          <img class="shot-img" src="/guide/images/replicate-mode.jpg" width="720" height="1567" alt="The camera in Replicate mode with compass guides and an On the spot alignment badge" loading="lazy" />
+          <figcaption>Lining up a Replicate shot</figcaption>
+        </figure>
         </div>
       </div>
     </section>
 
-    <!-- ======================= SETTINGS ======================= -->
-    <section class="doc" id="settings">
+    <section class="doc doc--slate" id="settings">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Configuration</span>
+          <span class="sticker">Configuration</span>
           <h2>Settings</h2>
+          <p class="lead">Open Settings with the gear icon from the Camera or Gallery screen.</p>
         </div>
-        <p class="lead">Open Settings with the gear icon from the Camera or Gallery screen.</p>
 
         <div class="table-wrap">
           <table class="gtable">
@@ -458,16 +529,15 @@
       </div>
     </section>
 
-    <!-- ======================= PREMIUM ======================= -->
-    <section class="doc" id="premium">
+    <section class="doc doc--ochre" id="premium">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Upgrade</span>
+          <span class="sticker">Upgrade</span>
           <h2>Master Camera Premium</h2>
+          <p class="lead">A single <strong>one-time purchase</strong>, no subscription. The free app is fully usable. Premium lifts the limits and unlocks two extra features.</p>
         </div>
-        <p class="lead">A single <strong>one-time purchase</strong> — no subscription. The free app is fully usable; Premium lifts the limits and unlocks two extra features.</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap table-wrap--plans">
           <table class="gtable">
             <thead><tr><th>Feature</th><th>Free</th><th>Premium</th></tr></thead>
             <tbody>
@@ -480,22 +550,36 @@
           </table>
         </div>
 
-        <div class="callout callout--note">Purchases restore automatically across your devices signed in to the same Apple ID. Unlock or restore from <strong>Settings → Master Camera Pro</strong>.</div>
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="filename" role="img" aria-label="Stack, date and number labels build a tidy file name"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star" /></svg></span>Name files your way <span class="tag-pro">Premium</span></h3>
+            <p>Choose what goes into every file name, such as the stack, date and number. No more sending clients <em>IMG_4821.jpg</em>.</p>
+          </div>
+        </article>
+
+        <div class="callout callout--note">Purchases restore automatically across your devices signed in to the same Apple ID. Unlock or restore from <strong>Settings</strong>.</div>
       </div>
     </section>
 
-    <!-- ======================= PRIVACY ======================= -->
-    <section class="doc" id="privacy">
+    <section class="doc doc--slate" id="privacy">
       <div class="wrap">
         <div class="doc-head">
-          <span class="eyebrow">Your data</span>
+          <span class="sticker">Your data</span>
           <h2>Privacy</h2>
         </div>
-        <p>Master Camera keeps your work <strong>entirely on your device</strong>. There's no account to create, no cloud sync, and no third-party servers — no data collection.</p>
-        <div class="callout callout--note"><strong>Cross-device sync and cloud backup are not available yet</strong> — they're planned for a future update. Today, your library lives only on the device it was captured on, so back up your device as usual.</div>
 
-        <h3>Requirements</h3>
-        <p>iPhone and iPad running <strong>iOS 17 or later</strong>.</p>
+        <article class="gcard gcard--wide">
+          <div class="scene" data-scene="privacy" role="img" aria-label="Photos stay locked inside a phone while a cloud is crossed out"></div>
+          <div class="gcard-body">
+            <h3><span class="badge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock" /></svg></span>Your photos stay on your phone</h3>
+            <p>Master Camera keeps your work <strong>entirely on your device</strong>. There's no account to create, no cloud sync and no data collection.</p>
+          </div>
+        </article>
+
+        <div class="callout callout--note"><strong>Back up your device as usual.</strong> Cross-device sync and cloud backup are not available yet. They're planned for a future update, so today your library lives only on the device it was captured on.</div>
+
+        <p class="req"><strong>Works on</strong> iPhone and iPad running iOS 17 or later.</p>
       </div>
     </section>
 
