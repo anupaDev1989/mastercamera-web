@@ -12,7 +12,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
 import {
-  Layers, ShieldCheck, Signature, Tag, MapPin, Columns2, Archive, Captions, ChevronDown,
+  Layers, ShieldCheck, Signature, Tag, MapPin, Columns2, Archive, Captions, ChevronDown, BookOpen, ArrowRight,
 } from "lucide-react";
 
 // ─── Easing & spring tokens ────────────────────────────────────────────────
@@ -291,6 +291,17 @@ function Screen1({ sectionRef, isActive, tagline1, tagline2 }) {
         >
           Professional tools. Zero complexity.
         </motion.p>
+
+        {/* Guide CTA */}
+        <motion.a
+          variants={slideUpSm(0.55)}
+          href="/guide/"
+          className="group inline-flex items-center justify-center gap-3 rounded-[1.25rem] bg-primary px-8 py-4 text-lg font-bold tracking-tight text-primary-foreground shadow-lg shadow-primary/25 transition-colors hover:bg-primary/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <BookOpen className="h-5 w-5" strokeWidth={2.25} aria-hidden />
+          See the Guide
+          <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={2.25} aria-hidden />
+        </motion.a>
       </motion.div>
 
       {/* Scroll cue */}
