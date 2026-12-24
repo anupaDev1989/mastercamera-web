@@ -326,13 +326,12 @@ function Screen3({ sectionRef, ctaHeading, ctaDescription }) {
             className="mc-btn group flex items-center justify-center gap-3 rounded-[1.25rem] px-8 py-4 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2"
             aria-label="Download Master Camera on the App Store"
           >
-            <svg className="h-7 w-7 shrink-0 transition-transform group-hover:scale-105" fill="none" viewBox="0 0 28 28" aria-hidden>
-              <rect width="28" height="28" rx="6" fill="#0F172A" />
-              <rect x="4" y="4" width="9" height="9" rx="2" fill="#F97316" />
-              <rect x="15" y="4" width="9" height="9" rx="2" fill="#FB923C" opacity="0.7" />
-              <rect x="4" y="15" width="9" height="9" rx="2" fill="#FB923C" opacity="0.7" />
-              <rect x="15" y="15" width="9" height="9" rx="2" fill="#F97316" opacity="0.4" />
-            </svg>
+            <img
+              src="/mc-icon-96.png"
+              alt=""
+              className="h-9 w-9 shrink-0 transition-transform [image-rendering:auto] group-hover:scale-105"
+              draggable={false}
+            />
             <div className="text-left">
               <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-neutral-500">Available now</div>
               <div className="text-xl font-bold leading-none tracking-tight">Get the App</div>
