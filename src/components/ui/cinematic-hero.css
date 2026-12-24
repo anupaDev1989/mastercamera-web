@@ -1,0 +1,136 @@
+/* Kept in a file, not an inline <style>: the site's CSP (public/_headers) blocks inline styles. */
+
+/* Mandatory snap — each screen locks in. After the last snap point
+   (Screen 3) the page scrolls freely into Features/Platforms/etc. */
+html:has(.mc-snap) { scroll-snap-type: y mandatory; }
+.mc-snap {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Grain texture overlay */
+.mc-grain {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  opacity: 0.04; mix-blend-mode: overlay;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)"/></svg>');
+}
+
+/* Subtle grid */
+.mc-grid {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  --line: hsl(var(--foreground) / 0.04);
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at center, black 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 65% at center, black 0%, transparent 78%);
+}
+
+/* Primary colour spotlight */
+.mc-spot {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(620px circle at 50% 38%, hsl(var(--primary) / 0.10), transparent 62%);
+}
+.mc-spot-l {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(520px circle at 25% 50%, hsl(var(--primary) / 0.08), transparent 65%);
+}
+
+/* Phone mockup surfaces */
+.mc-bezel {
+  background-color: #0A0A0A;
+  box-shadow:
+    inset 0 0 0 2px #3F3F46,
+    inset 0 0 0 7px #000,
+    0 60px 100px -24px rgba(0,0,0,0.6),
+    0 20px 40px -14px rgba(0,0,0,0.45);
+}
+.mc-hw {
+  background: linear-gradient(90deg, #404040 0%, #171717 100%);
+  box-shadow: -2px 0 5px rgba(0,0,0,0.6), inset -1px 0 1px rgba(255,255,255,0.12), inset 1px 0 2px rgba(0,0,0,0.8);
+}
+.mc-glare {
+  background: linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 42%);
+}
+
+/* Phone glow ring */
+.mc-phone-glow {
+  position: absolute;
+  inset: -32px;
+  border-radius: 4rem;
+  background: radial-gradient(ellipse at center, hsl(var(--primary) / 0.18) 0%, transparent 68%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Feature badge pill */
+.mc-pill {
+  background: linear-gradient(145deg, hsl(var(--foreground) / 0.055) 0%, hsl(var(--foreground) / 0.015) 100%);
+  box-shadow:
+    0 0 0 1px hsl(var(--border) / 0.7),
+    0 8px 20px -14px rgba(0,0,0,0.4),
+    inset 0 1px 0 hsl(var(--foreground) / 0.08);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s cubic-bezier(0.16,1,0.3,1);
+}
+@media (hover: hover) {
+  .mc-pill:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px hsl(var(--border)), 0 16px 30px -14px rgba(0,0,0,0.35), inset 0 1px 0 hsl(var(--foreground) / 0.12); }
+}
+
+/* Primary CTA button */
+.mc-btn {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%); color: #0F172A;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.05),
+    0 2px 4px rgba(0,0,0,0.08),
+    0 16px 32px -10px rgba(0,0,0,0.30),
+    inset 0 1px 1px #fff;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.mc-btn:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(0,0,0,0.05), 0 4px 8px rgba(0,0,0,0.1), 0 24px 48px -14px rgba(0,0,0,0.38), inset 0 1px 1px #fff; }
+.mc-btn:active { transform: translateY(0); }
+
+/* Product label chip */
+.mc-label {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--foreground) / 0.04);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+  color: hsl(var(--foreground) / 0.5);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.mc-label-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 6px hsl(var(--primary) / 0.8);
+}
+
+/* Gradient headline */
+.mc-gradient-text {
+  padding-bottom: 0.15em; /* room for descenders, which background-clip would cut off */
+  background: linear-gradient(160deg, hsl(var(--foreground)) 30%, hsl(var(--foreground) / 0.45) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* Scroll cue */
+@keyframes mc-cue { 0%,100% { transform: translateY(0); opacity: 0.35; } 50% { transform: translateY(7px); opacity: 0.85; } }
+.mc-cue { animation: mc-cue 1.8s ease-in-out infinite; }
+
+/* Pagination dots */
+.mc-pag {
+  position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
+  z-index: 200; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  pointer-events: none;
+}
+@media (max-width: 767px) { .mc-pag { display: none; } }
+
+/* Thin decorative divider */
+.mc-rule {
+  width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.25), transparent);
+}
