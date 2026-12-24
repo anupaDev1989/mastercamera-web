@@ -7,7 +7,7 @@ const Footer = ({ onPrivacyClick, onTermsClick }) => {
                 <div className="grid gap-8 grid-cols-1 md:grid-cols-4 lg:gap-12">
                     <div className="col-span-1 md:col-span-1">
                         <div className="flex items-center gap-2 mb-4">
-                            <img src="/logo.png" alt="Master Camera" className="h-8 w-auto drop-shadow-md" />
+                            <img src="/mc-icon-96.png" alt="Master Camera" className="h-8 w-auto drop-shadow-md [image-rendering:auto]" />
                             <span className="text-xl font-bold tracking-tight">Master Camera</span>
                         </div>
                         <p className="text-sm text-muted-foreground">

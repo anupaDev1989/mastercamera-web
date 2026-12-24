@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { BookOpen } from 'lucide-react';
 import Button from './Button';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/master-camera-for-work/id6782051494';
@@ -30,9 +31,9 @@ const Navbar = ({ onPrivacyClick }) => {
                             }`}
                     >
                         <img
-                            src="/logo.png"
+                            src="/mc-icon-96.png"
                             alt="Master Camera"
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-cover [image-rendering:auto]"
                             draggable={false}
                         />
                     </div>
@@ -49,12 +50,16 @@ const Navbar = ({ onPrivacyClick }) => {
 
                 {/* RIGHT: Guide link + CTA */}
                 <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
-                    <a
+                    <Button
+                        as="a"
                         href="/guide/"
-                        className="whitespace-nowrap text-xs font-medium text-muted-foreground transition-colors hover:text-primary sm:text-sm"
+                        variant="outline"
+                        size="sm"
+                        className="flex-shrink-0 gap-1.5 border-primary/60 bg-primary/10 font-semibold text-foreground hover:bg-primary/20 hover:text-foreground"
                     >
+                        <BookOpen className="hidden h-3.5 w-3.5 text-primary sm:block" aria-hidden />
                         Guide
-                    </a>
+                    </Button>
                     <Button
                         as="a"
                         href={APP_STORE_URL}
