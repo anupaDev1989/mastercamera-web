@@ -128,7 +128,7 @@
 
   var ctx = document.createElement('canvas').getContext('2d');
   function textWidth(s, size) {
-    ctx.font = '800 ' + size + 'px ui-rounded, Nunito, system-ui, sans-serif';
+    ctx.font = '800 ' + size + 'px Inter, sans-serif';
     return ctx.measureText(s).width;
   }
 
@@ -371,27 +371,44 @@
   });
 
   /* ---------- Basics -------------------------------------------------------- */
-  S.loop = small(function (g) {
-    var st = [['camera', 'Capture', C.coral], ['folder', 'Sort', C.steel], ['pencil', 'Enrich', C.green], ['search', 'Find', C.ochreLight]];
+  // Capture, then the context island pops up on the spot, then the stack, then search.
+  S.loop = { w: 302, h: 200, period: 8, build: function (g) {
+    var st = [['camera', 'Capture', C.coral], ['pencil', 'Context', C.green], ['folder', 'Stack', C.steel], ['search', 'Find', C.ochreLight]];
+    var at = [0.08, 0.24, 0.60, 0.74];
     path(g, 'M44 44H258', { stroke: C.doodle, 'stroke-width': 3, 'stroke-dasharray': '2 8' });
     st.forEach(function (s, i) {
-      var c = card(g, 13 + i * 71, 62, 62, 66, { r: 16 }), t = 0.08 + i * 0.2;
+      var c = card(g, 13 + i * 71, 62, 62, 66, { r: 16 });
       var b = card(c.g, 15, 9, 32, 32, { r: 10, shadow: 0, fill: s[2] });
       icon(b.g, s[0], 7, 7, 18, C.white, 2.8);
-      text(c.g, 31, 57, s[1], 13, { w: 800, mid: 1 });
-      on(function (p) { var k = Math.max(0, 1 - Math.abs(p - t - 0.02) / 0.05); c.set({ y: 6 * k, s: 1 - 0.06 * k }); });
+      text(c.g, 31, 57, s[1], 12, { w: 800, mid: 1 });
+      on(function (p) { var k = Math.max(0, 1 - Math.abs(p - at[i] - 0.02) / 0.05); c.set({ y: 6 * k, s: 1 - 0.06 * k }); });
     });
-    var ph = tile(g, 'sink', 26, 14, 36, 36, { r: 8, line: 2.5 });
-    on(function (p) {
-      var x = track(p, [[0.10, 0], [0.26, 71], [0.30, 71], [0.46, 142], [0.50, 142], [0.66, 213], [1, 213]]);
-      var hop = Math.abs(Math.sin(Math.PI * (x / 71))) * 12, b = beat(p, 0.02);
-      ph.set({ x: x, y: 4 - hop, s: 0.3 + 0.7 * b.v, o: b.o });
+    // The island, tied to the Context step
+    var isl = node(g, 26, 136, 250, 54);
+    var body = card(isl.g, 0, 8, 250, 44, { r: 16, line: 3, fill: C.charcoal });
+    path(isl.g, 'M80 10L89 0L98 10Z', { fill: C.charcoal, stroke: C.charcoal });
+    text(body.g, 14, 27, 'Add it now', 13, { w: 800, fill: C.white });
+    [['keyboard', C.steelLight, 0.34], ['mic', C.coral, 0.40], ['pencil', C.ochreLight, 0.46], ['tag', C.success, 0.52]].forEach(function (b, i) {
+      var c = node(body.g, 98 + i * 37, 7, 30, 30);
+      var hot = circle(c.g, 15, 15, 15, b[1]); icon(c.g, b[0], 6, 6, 18, C.white, 2.4);
+      show(hot, function (p) { return ramp(p, b[2] - 0.02, b[2] + 0.01); });
+      c.press([b[2]]);
     });
-    var dot = node(g, 0, 0, 10, 10);
-    circle(dot.g, 5, 5, 6, C.green, 2);
-    on(function (p) { var b = beat(p, 0.50), x = track(p, [[0.50, 142], [0.66, 213]]); dot.set({ x: 26 + x + 30, y: 14 - Math.abs(Math.sin(Math.PI * (x / 71))) * 12, s: b.v, o: b.o }); });
-    tick(g, 262, 4, 22).pop(0.70);
-  }, 140);
+    isl.rise(0.27, 18);
+    // A photo and a video make the trip together
+    function x(p) { return track(p, [[0.12, 0], [0.24, 71], [0.56, 71], [0.64, 142], [0.68, 142], [0.78, 213], [1, 213]]); }
+    function ride(n, t, turn) {
+      on(function (p) { var v = x(p), b = beat(p, t); n.set({ x: v, y: 4 - Math.abs(Math.sin(Math.PI * (v / 71))) * 12, r: turn, s: 0.3 + 0.7 * b.v, o: b.o }); });
+      return n;
+    }
+    var clip = ride(tile(g, 'cabinet', 43, 14, 30, 30, { r: 7, line: 2.5 }), 0.05, 6);
+    circle(clip.g, 15, 15, 9, C.coral, 2); path(clip.g, 'M12.500 11L19 15L12.500 19Z', { fill: C.white, stroke: C.white, 'stroke-width': 1 });
+    var ph = ride(tile(g, 'sink', 15, 14, 30, 30, { r: 7, line: 2.5 }), 0.02, -6);
+    [[ph, C.ochreLight, 0.46], [clip, C.success, 0.52]].forEach(function (q) {
+      var d = node(q[0].g, 21, -5, 13, 13); circle(d.g, 6.5, 6.5, 6.5, q[1], 2); d.pop(q[2] + 0.01);
+    });
+    tick(g, 272, 2, 22).pop(0.80);
+  } };
 
   S.tabbar = small(function (g) {
     function at(p) { return track(p, [[0.28, 0], [0.34, 1], [0.60, 1], [0.66, 2], [0.93, 2], [0.99, 0]]); }
@@ -415,23 +432,67 @@
   });
 
   /* ---------- Camera -------------------------------------------------------- */
-  S.quick = small(function (g) {
-    var shots = [0.08, 0.20, 0.32, 0.44], kinds = ['cabinet', 'damp', 'sink', 'tiles'];
-    var v = windowed(g, 16, 14, 128, 120, { r: 16, fill: C.charcoal });
-    var pics = kinds.map(function (k) { return pic(v.in, k, 0, 0, 128, 84); });
-    pics.forEach(function (e, i) { show(e, function (p) { var c = p < shots[0] || p > 0.93 ? 0 : Math.min(3, shots.filter(function (t) { return p >= t + 0.03; }).length); return c === i ? 1 : 0; }); });
-    rect(v.in, 0, 84, 128, 40, 0, C.charcoal);
-    shutter(v.in, 49, 87, 30).press(shots); flash(v, shots);
+  // Tap the stack name at the top, choose a stack, then shoot straight into it.
+  S.quick = { w: 302, h: 220, period: 9, build: function (g) {
+    var shots = [0.52, 0.61, 0.70], kinds = ['cabinet', 'sink', 'tiles'], tapPill = 0.10, tapRow = 0.30, shut = 0.35;
+    function picked(p) { return p >= tapRow && p < 0.96; }
+    var v = windowed(g, 14, 8, 164, 200, { r: 22, line: 3, shadow: 4, fill: C.charcoal });
+    var pics = kinds.map(function (k) { return pic(v.in, k, 0, 40, 164, 108); });
+    pics.forEach(function (e, i) { show(e, function (p) { var n = p > 0.95 ? 0 : Math.min(2, shots.filter(function (t) { return p >= t + 0.03; }).length); return n === i ? 1 : 0; }); });
+    var fl = rect(v.in, 0, 40, 164, 108, 0, C.white); show(fl, function (p) { return 0.95 * flashAt(p, shots); });
+    shutter(v.in, 64, 155, 36).press(shots);
+
+    // The stack picker at the top of the camera screen
+    var pill = node(v.in, 20, 8, 124, 25), pb = rect(pill.g, 0, 0, 124, 25, 12.5, C.muted);
+    pb.setAttribute('stroke', C.white); pb.setAttribute('stroke-width', 1.5);
+    icon(pill.g, 'folder', 7, 6, 13, C.white);
+    var name = text(pill.g, 63.5, 16.5, '', 10.5, { w: 800, mid: 1, fill: C.white });
+    icon(pill.g, 'chevron', 107, 7.5, 11, C.white, 3.2);
+    on(function (p) {
+      var k = picked(p) && p >= shut;
+      say(name, k ? 'Smith Kitchen' : 'General'); pb.setAttribute('fill', k ? C.steel : C.muted);
+      pill.set({ s: press(p, tapPill) + 0.10 * Math.max(0, 1 - Math.abs(p - shut - 0.03) / 0.04) });
+    });
+    ring(v.in, 14, 4, 136, 33, tapPill);
+
+    // The Select Stack sheet
+    var sheet = node(v.in, 0, 62, 164, 150);
+    rect(sheet.g, 0, 0, 164, 160, 16, C.white, 2.5);
+    text(sheet.g, 82, 21, 'Select Stack', 12, { w: 800, mid: 1 });
+    [['General', C.muted], ['Smith Kitchen', C.steel], ['Oak St Roof', C.green]].forEach(function (r, i) {
+      var row = node(sheet.g, 8, 30 + i * 34, 148, 30), bg = rect(row.g, 0, 0, 148, 30, 9, C.ground);
+      folder(row.g, 5, 4, 22, r[1]);
+      text(row.g, 34, 19.5, r[0], 12, { w: 800 });
+      var ck = icon(row.g, 'check', 126, 7, 16, C.coral, 3.6);
+      if (i < 2) show(ck, function (p) { return (i === 1) === picked(p) ? 1 : 0; }); else ck.setAttribute('opacity', 0);
+      if (i === 1) { row.press([tapRow]); on(function (p) { bg.setAttribute('fill', picked(p) ? '#FFD9D6' : C.ground); }); }
+    });
+    on(function (p) { var k = track(p, [[0.12, 0], [0.18, 1], [shut, 1], [shut + 0.06, 0]]); sheet.set({ y: 146 * (1 - k), o: k > 0 ? 1 : 0 }); });
+
+    // A fingertip shows where to tap
+    var tip = node(g, 0, 0, 26, 26); circle(tip.g, 13, 13, 13, 'rgba(252,94,86,.55)', 2.5, C.white);
+    on(function (p) {
+      var tx = track(p, [[0.03, 120], [0.09, 83], [0.20, 83], [0.28, 112], [0.40, 112], [0.50, 83]]);
+      var ty = track(p, [[0.03, 60], [0.09, 16], [0.20, 16], [0.28, 136], [0.40, 136], [0.50, 168]]);
+      tip.set({ x: tx, y: ty, s: 1 - 1.4 * (1 - pressAll(p, [tapPill, tapRow].concat(shots))), o: p < 0.03 ? p / 0.03 : p > 0.74 ? 1 - (p - 0.74) / 0.04 : 1 });
+    });
+
+    // Right side: what to do now, and the stack filling up
+    var one = sticker(g, 190, 14, 'Pick a stack', C.ochreLight, 12), two = sticker(g, 190, 14, 'Now shoot', C.success, 12);
+    show(one.g, function (p) { return p < 0.42 || p > 0.97 ? 1 : 0; }); show(two.g, function (p) { return p >= 0.42 && p <= 0.97 ? 1 : 0; });
+    var job = card(g, 190, 138, 100, 68, { r: 16 });
+    folder(job.g, 9, 9, 28, C.steel);
+    var count = text(job.g, 45, 28, '', 12, { w: 800 }); text(job.g, 10, 56, 'Smith Kitchen', 11.5, { w: 800 });
+    job.rise(shut + 0.03);
+    on(function (p) { var n = p > 0.86 ? 3 : shots.filter(function (t) { return p >= t + 0.09; }).length; say(count, n + ' saved'); });
     kinds.forEach(function (k, i) {
-      var t = tile(g, k, 186 + i * 9, 26 + i * 6, 62, 62), s = shots[i] + 0.02;
+      var t = tile(g, k, 196 + i * 16, 58 + i * 8, 54, 54), s = shots[i] + 0.02;
       on(function (p) {
-        var f = p >= 0.88 ? 1 : smooth(clamp((p - s) / 0.10)), o = p >= 0.96 || p < s ? 0 : p >= 0.88 ? 1 - (p - 0.88) / 0.08 : 1;
-        t.set({ x: -130 * (1 - f), y: -8 * (1 - f), s: 0.7 + 0.3 * f, r: (i * 5 - 8) * f, o: o });
+        var f = p >= 0.88 ? 1 : smooth(clamp((p - s) / 0.08)), o = p >= 0.96 || p < s ? 0 : p >= 0.88 ? 1 - (p - 0.88) / 0.08 : 1;
+        t.set({ x: -130 * (1 - f), y: 10 * (1 - f), s: 0.7 + 0.3 * f, r: (i * 7 - 7) * f, o: o });
       });
     });
-    var s = sticker(g, 190, 112, '4 saved', C.success, 13); s.pop(0.14);
-    on(function (p) { say(s.label, (p > 0.9 ? 4 : Math.max(1, shots.filter(function (t) { return p >= t + 0.08; }).length)) + ' saved'); });
-  });
+  } };
 
   // The bar that pops up above the shutter after each shot.
   S.context = small(function (g) {
@@ -614,7 +675,7 @@
     var box = card(g, 16, 8, 270, 36, { r: 18 }); icon(box.g, 'search', 12, 9, 18, C.ink, 3);
     var q = text(box.g, 38, 23.500, '', 15, { w: 800 }); on(function (p) { say(q, typed('leak', p, 0.05, 0.10)); });
     [['Stack', 66], ['Tags', 58], ['Date', 58]].reduce(function (x, c, i) {
-      var n = node(g, x, 54, c[1], 24); n.bg = rect(n.g, 0, 0, c[1], 24, 12, C.white, 2); text(n.g, 12, 16.500, c[0], 12, { w: 800 }); icon(n.g, 'chevron', c[1] - 20, 7, 11, C.ink, 3.500);
+      var n = node(g, x, 54, c[1], 24); n.bg = rect(n.g, 0, 0, c[1], 24, 12, C.white, 2); text(n.g, 11, 16, c[0], 11, { w: 800 }); icon(n.g, 'chevron', c[1] - 20, 7, 11, C.ink, 3.500);
       if (i === 1) { n.press([0.42]); on(function (p) { n.bg.setAttribute('fill', p > 0.43 && p < 0.95 ? C.coral : C.white); }); ring(g, x - 4, 50, c[1] + 8, 32, 0.42); }
       return x + c[1] + 8;
     }, 16);
@@ -766,11 +827,5 @@
     }
   };
 
-  // Wait briefly for the rounded font so sticker labels are measured with it.
-  var began = false;
-  function once() { if (!began) { began = true; start(); } }
-  if (document.fonts && document.fonts.load) {
-    Promise.all([document.fonts.load('800 16px Nunito'), document.fonts.load('700 16px Nunito')]).then(once, once);
-    setTimeout(once, 1200);
-  } else once();
+  start();
 })();

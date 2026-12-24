@@ -2,8 +2,8 @@
    Master Camera — User Guide
    Standalone stylesheet (external so it passes the site CSP: style-src 'self').
    The look follows the app's animated guide cards (ProTourKit.swift): white
-   cards, thick ink outlines, solid offset shadows, rounded type, and the app's
-   own palette. The moving pictures are drawn by scenes.js.
+   cards, thick ink outlines, solid offset shadows and the app's own palette.
+   Type matches the homepage. The moving pictures are drawn by scenes.js.
    ========================================================================== */
 
 :root {
@@ -40,9 +40,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: ui-rounded, 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Inter', sans-serif; /* same as the homepage hero */
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -57,7 +57,7 @@ button { font: inherit; color: inherit; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
 
-h1, h2, h3 { font-weight: 800; text-wrap: balance; }
+h1, h2, h3 { font-weight: 700; text-wrap: balance; }
 
 /* ---------- Sticky top bar ------------------------------------------------ */
 .topbar {
@@ -70,7 +70,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   background: var(--ground);
 }
 .topbar .wrap { display: flex; align-items: center; justify-content: space-between; }
-.topbar .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; }
+.topbar .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
 .topbar .back:hover { color: var(--coral-deep); }
 .topbar .chev { font-size: 22px; line-height: 1; color: var(--coral); }
 .motion-toggle {
@@ -98,7 +98,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   background: var(--white);
   box-shadow: 3px 3px 0 var(--ink);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   transition: transform .12s var(--ease), box-shadow .12s var(--ease);
 }
@@ -109,7 +109,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 /* ---------- Hero ----------------------------------------------------------- */
 .hero { background: var(--ground); padding: 56px 0 72px; border-bottom: 3px solid var(--ink); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: center; }
-.hero h1 { margin: 0; font-size: clamp(38px, 5.4vw, 62px); font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+.hero h1 { margin: 0; font-size: clamp(38px, 5.4vw, 62px); font-weight: 700; line-height: 1.02; letter-spacing: -.02em; }
 .hero .lede { max-width: 440px; margin: 20px 0 0; font-size: clamp(18px, 2vw, 20px); line-height: 1.45; color: var(--muted); }
 .hero .cta-row { margin-top: 30px; }
 
@@ -142,9 +142,10 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 /* ---------- Moving pictures ------------------------------------------------ */
 .scene { display: none; overflow: hidden; background: var(--ground); border: 2.5px solid var(--ink); border-radius: 16px; aspect-ratio: 302 / 150; }
 .js .scene { display: block; }
-.scene[data-scene="loop"] { aspect-ratio: 302 / 140; }
+.scene[data-scene="loop"] { aspect-ratio: 302 / 200; }
+.scene[data-scene="quick"] { aspect-ratio: 302 / 220; }
 .scene svg { display: block; width: 100%; height: 100%; }
-.scene text { font-family: ui-rounded, 'Nunito', system-ui, sans-serif; }
+.scene text { font-family: 'Inter', sans-serif; }
 
 /* ---------- Sticky table of contents -------------------------------------- */
 .toc { position: sticky; top: 56px; z-index: 40; background: var(--ground); border-bottom: 3px solid var(--ink); }
@@ -157,7 +158,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   border-radius: 20px;
   background: var(--white);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
   transition: background .2s var(--ease);
@@ -170,11 +171,11 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .doc + .doc { border-top: 3px dotted var(--doodle); }
 .doc .wrap { max-width: 960px; }
 .doc-head { margin: 0 0 36px; }
-.doc-head h2 { margin: 16px 0 0; font-size: clamp(32px, 4.6vw, 46px); font-weight: 900; line-height: 1.06; letter-spacing: -.02em; }
+.doc-head h2 { margin: 16px 0 0; font-size: clamp(32px, 4.6vw, 46px); font-weight: 700; line-height: 1.06; letter-spacing: -.02em; }
 .doc-head .lead { max-width: 640px; margin: 14px 0 0; font-size: 18px; color: var(--muted); }
-.doc strong { font-weight: 800; color: var(--ink); }
-.doc a[href^="#"] { color: var(--coral-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
-.doc em { font-style: normal; font-weight: 800; color: var(--ink); }
+.doc strong { font-weight: 700; color: var(--ink); }
+.doc a[href^="#"] { color: var(--coral-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.doc em { font-style: normal; font-weight: 700; color: var(--ink); }
 
 .doc--steel { --tone: var(--steel); --tone-text: #fff; }
 .doc--green { --tone: var(--green); --tone-text: #fff; }
@@ -190,7 +191,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   color: var(--tone-text);
   box-shadow: 3px 3px 0 var(--ink);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   transform: rotate(-2deg);
 }
 .badge {
@@ -246,7 +247,7 @@ ol.steps-list > li::before {
   background: var(--ground);
   color: var(--ink);
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
 }
 
@@ -257,7 +258,7 @@ ol.steps-list > li::before {
 
 .defs { display: grid; gap: 8px; margin: 14px 0 0; }
 .defs div { display: grid; grid-template-columns: 68px 1fr; gap: 10px; font-size: 15.5px; line-height: 1.4; }
-.defs dt { font-weight: 800; }
+.defs dt { font-weight: 700; }
 .defs dd { margin: 0; color: var(--muted); }
 
 /* ---------- Tips ----------------------------------------------------------- */
@@ -283,7 +284,7 @@ ol.steps-list > li::before {
   background: var(--ochre);
   color: var(--ink);
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.4;
   vertical-align: middle;
   flex: 0 0 auto;
@@ -294,10 +295,10 @@ ol.steps-list > li::before {
 table.gtable { width: 100%; border-collapse: collapse; font-size: 16px; }
 .gtable th, .gtable td { text-align: left; padding: 13px 18px; vertical-align: top; line-height: 1.45; }
 .gtable tbody tr + tr td { border-top: 2px solid var(--ground); }
-.gtable thead th { background: var(--tone); color: var(--tone-text); font-weight: 800; border-bottom: 3px solid var(--ink); }
+.gtable thead th { background: var(--tone); color: var(--tone-text); font-weight: 700; border-bottom: 3px solid var(--ink); }
 .gtable tbody td { color: var(--muted); }
-.gtable tbody td:first-child { color: var(--ink); font-weight: 800; }
-.table-wrap--plans td:last-child { color: var(--ink); font-weight: 800; }
+.gtable tbody td:first-child { color: var(--ink); font-weight: 700; }
+.table-wrap--plans td:last-child { color: var(--ink); font-weight: 700; }
 
 /* ---------- Screenshots ----------------------------------------------------- */
 figure.shot { margin: 0; }
@@ -317,7 +318,7 @@ figure.shot.full .shot-img { border-radius: 30px; }
 figure.shot.crop { max-width: 520px; margin: 36px auto 0; }
 figure.shot.crop .shot-img { border-radius: 20px; }
 figure.shot.shot--bar { max-width: 360px; }
-figure.shot figcaption { margin-top: 16px; text-align: center; font-size: 14.5px; font-weight: 700; color: var(--muted); }
+figure.shot figcaption { margin-top: 16px; text-align: center; font-size: 14.5px; font-weight: 500; color: var(--muted); }
 
 /* ---------- Scroll reveal: cards pop up like the app's -------------------- */
 .anim .reveal { opacity: 0; transform: translateY(28px) scale(.96); transition: opacity .3s var(--ease), transform .55s var(--bounce); }
@@ -376,14 +377,14 @@ body.no-scroll { overflow: hidden; }
 
 /* ---------- Footer --------------------------------------------------------- */
 .foot { text-align: center; padding: 84px 0 72px; background: var(--ground); border-top: 3px solid var(--ink); }
-.foot .cta-title { margin: 0; font-size: clamp(30px, 4.4vw, 44px); font-weight: 900; letter-spacing: -.02em; line-height: 1.08; }
+.foot .cta-title { margin: 0; font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
 .foot .f-sub { max-width: 460px; margin: 14px auto 0; font-size: 18px; color: var(--muted); }
 .foot .cta-row { margin-top: 26px; justify-content: center; }
 .foot .back-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-top: 24px; font-size: 16px; font-weight: 700; color: var(--muted); }
 .foot .back-link:hover { color: var(--ink); }
 .support-box { width: fit-content; max-width: 100%; margin: 32px auto 0; padding: 18px 28px; display: grid; gap: 4px; background: var(--white); border: 3px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
 .support-label { font-size: 15px; font-weight: 700; color: var(--muted); }
-.support-email { font-size: clamp(17px, 5vw, 21px); font-weight: 800; color: var(--coral-deep); }
+.support-email { font-size: clamp(17px, 5vw, 21px); font-weight: 700; color: var(--coral-deep); }
 .support-email:hover { text-decoration: underline; }
 .foot .kw { max-width: 720px; margin: 48px auto 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
